@@ -1,9 +1,10 @@
 import type { ClosedShift } from "../audit/archive.js";
+import type { Span } from "../wire/stream.js";
 
 export interface ReceiptEvidence {
   sequence: number;
   revision: number;
-  span: { start: number; end: number };
+  span: Span;
 }
 interface Difference {
   ticket: string;

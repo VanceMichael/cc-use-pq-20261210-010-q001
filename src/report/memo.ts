@@ -1,4 +1,5 @@
 import type { ClosedShift } from "../audit/archive.js";
+import type { Span } from "../wire/stream.js";
 
 export interface TraceRow {
   machine: number;
@@ -6,10 +7,10 @@ export interface TraceRow {
   day: number;
   ticket: string;
   proof: string;
-  source: { start: number; end: number };
-  opening: { start: number; end: number };
-  effect: { start: number; end: number };
-  seal: { start: number; end: number };
+  source: Span;
+  opening: Span;
+  effect: Span;
+  seal: Span;
   withdrawn: boolean;
   cents: number;
 }

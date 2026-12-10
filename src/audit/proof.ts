@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { Writer } from "../wire/bytes.js";
+import { FormatError, Writer } from "../wire/bytes.js";
 import type { Frame, Header } from "../wire/frame.js";
 
 const seed = new Uint8Array(32);
@@ -18,6 +18,16 @@ export function frameDigest(header: Header, plain: Uint8Array): Uint8Array {
 export class ContinuityProof {
   private value = seed;
   count = 0;
+
+  static resume(proof: Uint8Array, count: number): ContinuityProof {
+    if (proof.length !== 32 || !Number.isInteger(count) || count < 0) {
+      throw new FormatError("CHAIN_PROOF", "衔接证明无法续算");
+    }
+    const chain = new ContinuityProof();
+    chain.value = Uint8Array.from(proof);
+    chain.count = count;
+    return chain;
+  }
 
   append(frame: Frame): void {
     this.value = createHash("sha256").update(this.value)

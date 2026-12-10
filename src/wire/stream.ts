@@ -2,9 +2,14 @@ import { FormatError } from "./bytes.js";
 import { decodeFrame, frameBytes, HEADER_BYTES, MARKER, MAX_FRAME_BYTES, readHeader, startsWithMarker } from "./frame.js";
 import type { Frame, Header } from "./frame.js";
 
+export interface CardRef {
+  index: number;
+  digest: string;
+}
 export interface Span {
   start: number;
   end: number;
+  card?: CardRef;
 }
 export type WireEvent = { kind: "frame"; location: Span; value: Frame } |
   { kind: "notice"; location: Span; code: string; detail: string; machine?: number; sequence?: number };
